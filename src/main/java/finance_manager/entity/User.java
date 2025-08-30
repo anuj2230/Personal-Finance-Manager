@@ -1,5 +1,6 @@
 package finance_manager.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
@@ -8,6 +9,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Table(name = "users")
@@ -39,6 +41,9 @@ public class User implements UserDetails {
     @Builder.Default
     private String role = "ROLE_USER";
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private Set<Transaction> transactions;
 
     public User(long id, String username, String encoded, String fullName, String phoneNumber) {
         this.id = id;
