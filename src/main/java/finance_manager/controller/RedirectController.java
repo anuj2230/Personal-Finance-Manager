@@ -10,6 +10,6 @@ public class RedirectController {
     @GetMapping("/")
     @Hidden
     public String redirectToSwagger() {
-        return "redirect:/swagger-ui/";
+        return "redirect:/swagger-ui/index.html";
     }
 }
